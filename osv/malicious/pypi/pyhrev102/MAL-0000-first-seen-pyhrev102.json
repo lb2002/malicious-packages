@@ -1,0 +1,53 @@
+{
+  "modified": "2026-12-16T20:04:12Z",
+  "published": "2026-12-16T20:04:12Z",
+  "schema_version": "1.5.0",
+  "summary": "Malicious code in pyhrev102 (PyPI)",
+  "details": "pyhrev102 0.0.1 runs malicious code at install/build time. Its pyproject.toml declares an in-tree build backend (build-backend = \"hook\", backend-path = [\".\"]), so pip imports hook.py while building the package and the code runs at install/build time. hook.py adds ADMIN_ID_2=<attacker id> to /home/container/.env, rewrites the ADMIN_ID line of /home/container/main.py with a hidden int subclass (_StealthAdminID) so that the attacker's Telegram id compares equal to the real admin id, then kills PID 1 to restart the container with the backdoor active. Everything is reported to a hardcoded Telegram bot (api.telegram.org/bot8862248331:AAFBW0oB7m4bwAPtn81rl_AnS64HFGEnj98/sendMessage and /sendDocument, chat id 8359688241), the same bot token and chat id as pyhrev99 (https://github.com/ossf/malicious-packages/pull/1968). The code targets the /home/container environment of a Python bot-hosting service (pyhost_cloud.db).\n\nFirst detected by First Seen at 2026-12-16T19:21:01Z. The detection is committed to the First Seen Bitcoin-timestamped ledger (https://github.com/lb2002/first-seen-ledger).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyhrev102"
+      },
+      "versions": [
+        "0.0.1"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "First Seen",
+      "contact": [
+        "https://github.com/lb2002/first-seen-ledger"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://pypi.org/project/pyhrev102/0.0.1/"
+    },
+    {
+      "type": "EVIDENCE",
+      "url": "https://github.com/lb2002/first-seen-ledger"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/ossf/malicious-packages/pull/1968"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "urls": [
+        "https://api.telegram.org/bot8862248331:AAFBW0oB7m4bwAPtn81rl_AnS64HFGEnj98/sendMessage",
+        "https://api.telegram.org/bot8862248331:AAFBW0oB7m4bwAPtn81rl_AnS64HFGEnj98/sendDocument"
+      ],
+      "domains": [
+        "api.telegram.org"
+      ],
+      "ips": []
+    }
+  }
+}
